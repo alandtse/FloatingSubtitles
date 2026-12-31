@@ -65,6 +65,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path staging | Out-Null
           Copy-Item build/Release/po3_FloatingSubtitles.dll staging/
           Copy-Item build/Release/po3_FloatingSubtitles.pdb staging/
+          Copy-Item -Recurse build/Docs staging/
 
       - name: Upload binaries
         uses: actions/upload-artifact@v4
@@ -135,6 +136,7 @@ jobs:
           cp -r Skyrim/Data-vr/. "$stage/"
           # ...plus the multi-runtime plugin and its PDB under SKSE/Plugins.
           cp bin/po3_FloatingSubtitles.dll bin/po3_FloatingSubtitles.pdb "$stage/SKSE/Plugins/"
+          cp -r bin/Docs "$stage/"
           sudo apt-get update && sudo apt-get install -y p7zip-full
           7z a -t7z -mx=9 "${stage}.7z" "$stage"
           echo "archive=${stage}.7z" >> "$GITHUB_OUTPUT"
