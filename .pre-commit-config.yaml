@@ -12,6 +12,7 @@ exclude: |
     cmake/ports/.*|
     src/API/.*|
     src/ImGui/BSFont\.h|
+    licenses/.*|
     COPYING|
     EXCEPTIONS\.md|
     Skyrim/Data/Interface/Translations/.*|
